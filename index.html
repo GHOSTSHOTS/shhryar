@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شهریار | سفری در ژرفای شعر و اندیشه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg-deep: #0a0a0f;
+        --bg-panel: rgba(20, 20, 30, 0.75);
+        --gold: #d4af37;
+        --gold-light: #f5e6a3;
+        --rose: #e8a0bf;
+        --teal: #4ecdc4;
+        --text-main: #e8e8f0;
+        --text-dim: #a0a0b8;
+        --glow-gold: rgba(212, 175, 55, 0.4);
+        --glow-rose: rgba(232, 160, 191, 0.3);
+        --glow-teal: rgba(78, 205, 196, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: 'Vazirmatn', sans-serif;
+        background: var(--bg-deep);
+        color: var(--text-main);
+        overflow-x: hidden;
+        line-height: 1.9;
+    }
+
+    /* === STARFIELD & AURORA BACKGROUND === */
+    .cosmos {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background:
+            radial-gradient(ellipse at 20% 20%, rgba(78, 205, 196, 0.08) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 80%, rgba(232, 160, 191, 0.08) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 60%),
+            #0a0a0f;
+    }
+
+    .stars {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image:
+            radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+            radial-gradient(1px 1px at 30% 60%, #d4af37, transparent),
+            radial-gradient(1.5px 1.5px at 50% 10%, #fff, transparent),
+            radial-gradient(1px 1px at 70% 40%, #4ecdc4, transparent),
+            radial-gradient(1.5px 1.5px at 90% 70%, #fff, transparent),
+            radial-gradient(1px 1px at 15% 85%, #e8a0bf, transparent),
+            radial-gradient(1px 1px at 45% 90%, #fff, transparent),
+            radial-gradient(1.5px 1.5px at 85% 15%, #d4af37, transparent),
+            radial-gradient(1px 1px at 60% 55%, #fff, transparent),
+            radial-gradient(1px 1px at 25% 35%, #4ecdc4, transparent);
+        background-size: 200% 200%;
+        animation: starDrift 120s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes starDrift {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 200% 200%; }
+    }
+
+    /* === HERO SECTION === */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        width: 600px; height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--glow-gold) 0%, transparent 70%);
+        filter: blur(80px);
+        animation: pulseGlow 6s ease-in-out infinite;
+        z-index: -1;
+    }
+
+    @keyframes pulseGlow {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.3); opacity: 0.9; }
+    }
+
+    .hero-ornament {
+        font-size: 2rem;
+        color: var(--gold);
+        letter-spacing: 1rem;
+        margin-bottom: 1rem;
+        animation: fadeUp 1s ease-out both;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.5rem, 10vw, 7rem);
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 40%, var(--rose) 70%, var(--teal) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.2;
+        margin-bottom: 0.5rem;
+        animation: fadeUp 1s ease-out 0.2s both;
+        filter: drop-shadow(0 0 30px var(--glow-gold));
+    }
+
+    .hero .subtitle {
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+        color: var(--text-dim);
+        font-weight: 300;
+        letter-spacing: 0.2em;
+        margin-bottom: 2rem;
+        animation: fadeUp 1s ease-out 0.4s both;
+    }
+
+    .hero .epithet {
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        color: var(--gold-light);
+        font-weight: 600;
+        max-width: 700px;
+        animation: fadeUp 1s ease-out 0.6s both;
+    }
+
+    .hero .dates {
+        margin-top: 2rem;
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        font-size: 1rem;
+        color: var(--text-dim);
+        animation: fadeUp 1s ease-out 0.8s both;
+    }
+
+    .hero .dates span {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .hero .dates .dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 10px var(--gold);
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === SCROLL INDICATOR === */
+    .scroll-hint {
+        position: absolute;
+        bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-dim);
+        font-size: 0.8rem;
+        animation: bounce 2s infinite;
+    }
+
+    .scroll-hint .arrow {
+        width: 20px; height: 20px;
+        border-right: 2px solid var(--gold);
+        border-bottom: 2px solid var(--gold);
+        transform: rotate(45deg);
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(10px); }
+    }
+
+    /* === NAVIGATION / TOC === */
+    .toc {
+        position: fixed;
+        left: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .toc a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: var(--text-dim);
+        font-size: 0.8rem;
+        transition: all 0.3s;
+        direction: rtl;
+    }
+
+    .toc a .dot {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        border: 2px solid var(--text-dim);
+        transition: all 0.3s;
+        flex-shrink: 0;
+    }
+
+    .toc a .label {
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s;
+        white-space: nowrap;
+        background: var(--bg-panel);
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+        backdrop-filter: blur(10px);
+    }
+
+    .toc a:hover .label,
+    .toc a.active .label {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .toc a:hover .dot,
+    .toc a.active .dot {
+        border-color: var(--gold);
+        background: var(--gold);
+        box-shadow: 0 0 10px var(--gold);
+    }
+
+    .toc a.active { color: var(--gold); }
+
+    @media (max-width: 900px) {
+        .toc { display: none; }
+    }
+
+    /* === MAIN CONTENT === */
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.5rem 6rem;
+    }
+
+    section {
+        padding: 5rem 0;
+        scroll-margin-top: 2rem;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .section-header .icon-box {
+        width: 60px; height: 60px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    .section-header .icon-box::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 20px;
+        background: inherit;
+        filter: blur(12px);
+        opacity: 0.6;
+        z-index: -1;
+    }
+
+    .section-header h2 {
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        font-weight: 800;
+        color: var(--gold-light);
+        line-height: 1.3;
+    }
+
+    .section-header .line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(to left, var(--gold), transparent);
+        opacity: 0.4;
+    }
+
+    /* === GLASS CARDS === */
+    .card {
+        background: var(--bg-panel);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 24px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0;
+        width: 150px; height: 150px;
+        background: radial-gradient(circle, var(--glow-gold), transparent 70%);
+        opacity: 0.15;
+        pointer-events: none;
+        transition: opacity 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(212, 175, 55, 0.25);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px var(--glow-gold);
+    }
+
+    .card:hover::before { opacity: 0.35; }
+
+    .card h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--gold);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .card h3 .emoji {
+        font-size: 1.4rem;
+        filter: drop-shadow(0 0 6px var(--glow-gold));
+    }
+
+    .card p {
+        color: var(--text-main);
+        font-weight: 300;
+        font-size: 0.95rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .card .highlight {
+        color: var(--gold-light);
+        font-weight: 600;
+    }
+
+    .card .verse {
+        display: block;
+        margin: 1rem 0;
+        padding: 1rem 1.5rem;
+        border-right: 3px solid var(--rose);
+        background: rgba(232, 160, 191, 0.06);
+        border-radius: 0 12px 12px 0;
+        color: var(--rose);
+        font-size: 1.05rem;
+        line-height: 2;
+    }
+
+    /* === STAT GRID === */
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .stat-box {
+        background: var(--bg-panel);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 20px;
+        padding: 1.75rem;
+        text-align: center;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-box::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 50%;
+        transform: translateX(-50%);
+        width: 60%; height: 2px;
+        background: linear-gradient(to left, transparent, var(--gold), transparent);
+    }
+
+    .stat-box:hover {
+        transform: scale(1.03);
+        border-color: rgba(212, 175, 55, 0.3);
+        box-shadow: 0 0 25px var(--glow-gold);
+    }
+
+    .stat-box .number {
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .stat-box .label {
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        margin-top: 0.25rem;
+    }
+
+    /* === THEME PILLARS === */
+    .pillars {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .pillar {
+        background: var(--bg-panel);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 24px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .pillar::before {
+        content: '';
+        position: absolute;
+        top: -50%; right: -50%;
+        width: 200%; height: 200%;
+        background: conic-gradient(from 0deg, transparent, var(--glow-gold), transparent 30%);
+        animation: rotateGlow 8s linear infinite;
+        opacity: 0;
+        transition: opacity 0.4s;
+        pointer-events: none;
+    }
+
+    .pillar:hover::before { opacity: 1; }
+
+    .pillar:hover {
+        transform: translateY(-8px) rotate(-1deg);
+        border-color: rgba(212, 175, 55, 0.3);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px var(--glow-gold);
+    }
+
+    .pillar .pillar-icon {
+        width: 64px; height: 64px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 1.25rem;
+        position: relative;
+    }
+
+    .pillar .pillar-icon::after {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: 24px;
+        background: inherit;
+        filter: blur(15px);
+        opacity: 0.5;
+        z-index: -1;
+    }
+
+    .pillar h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .pillar p {
+        font-size: 0.9rem;
+        color: var(--text-dim);
+        font-weight: 300;
+    }
+
+    /* pillar color variants */
+    .pillar.love .pillar-icon { background: linear-gradient(135deg, #e8a0bf, #d4567a); }
+    .pillar.love h3 { color: var(--rose); }
+    .pillar.love { border-color: rgba(232, 160, 191, 0.1); }
+    .pillar.love:hover { border-color: rgba(232, 160, 191, 0.35); box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px var(--glow-rose); }
+
+    .pillar.nostalgia .pillar-icon { background: linear-gradient(135deg, #d4af37, #b8860b); }
+    .pillar.nostalgia h3 { color: var(--gold); }
+    .pillar.nostalgia { border-color: rgba(212, 175, 55, 0.1); }
+
+    .pillar.complaint .pillar-icon { background: linear-gradient(135deg, #7b8cde, #4a5cb8); }
+    .pillar.complaint h3 { color: #9aa8f0; }
+    .pillar.complaint { border-color: rgba(123, 140, 222, 0.1); }
+    .pillar.complaint:hover { border-color: rgba(123, 140, 222, 0.35); box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(123, 140, 222, 0.3); }
+
+    .pillar.social .pillar-icon { background: linear-gradient(135deg, #4ecdc4, #2a9d8f); }
+    .pillar.social h3 { color: var(--teal); }
+    .pillar.social { border-color: rgba(78, 205, 196, 0.1); }
+    .pillar.social:hover { border-color: rgba(78, 205, 196, 0.35); box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px var(--glow-teal); }
+
+    .pillar.religion .pillar-icon { background: linear-gradient(135deg, #f0c27f, #d4af37); }
+    .pillar.religion h3 { color: #f0c27f; }
+    .pillar.religion { border-color: rgba(240, 194, 127, 0.1); }
+    .pillar.religion:hover { border-color: rgba(240, 194, 127, 0.35); box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(240, 194, 127, 0.3); }
+
+    @keyframes rotateGlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    /* === TIMELINE === */
+    .timeline {
+        position: relative;
+        padding-right: 2.5rem;
+        margin-top: 2rem;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        right: 8px;
+        top: 0; bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom, var(--gold), var(--rose), var(--teal));
+        opacity: 0.5;
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 2.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        right: -2.5rem;
+        top: 0.5rem;
+        width: 14px; height: 14px;
+        border-radius: 50%;
+        background: var(--bg-deep);
+        border: 3px solid var(--gold);
+        box-shadow: 0 0 15px var(--gold);
+        transform: translateX(50%);
+        z-index: 1;
+    }
+
+    .timeline-item .year {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--gold);
+        margin-bottom: 0.4rem;
+    }
+
+    .timeline-item .event {
+        font-size: 0.95rem;
+        color: var(--text-main);
+        font-weight: 300;
+    }
+
+    .timeline-item .event strong {
+        color: var(--gold-light);
+        font-weight: 600;
+    }
+
+    /* === QUOTE BLOCK === */
+    .quote-block {
+        text-align: center;
+        padding: 3rem 2rem;
+        margin: 3rem 0;
+        position: relative;
+    }
+
+    .quote-block::before {
+        content: '❝';
+        font-size: 5rem;
+        color: var(--gold);
+        opacity: 0.2;
+        position: absolute;
+        top: 0;
+        right: 50%;
+        transform: translateX(50%);
+        line-height: 1;
+    }
+
+    .quote-block blockquote {
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        font-weight: 600;
+        color: var(--gold-light);
+        line-height: 2.2;
+        max-width: 700px;
+        margin: 0 auto 1rem;
+    }
+
+    .quote-block cite {
+        font-size: 0.9rem;
+        color: var(--text-dim);
+        font-style: normal;
+    }
+
+    /* === AZERBAIJAN SECTION === */
+    .azerbaijan-card {
+        background: linear-gradient(135deg, rgba(78, 205, 196, 0.08), rgba(212, 175, 55, 0.05));
+        border: 1px solid rgba(78, 205, 196, 0.15);
+    }
+
+    .azerbaijan-card::before {
+        background: radial-gradient(circle, var(--glow-teal), transparent 70%);
+    }
+
+    .azerbaijan-card:hover {
+        border-color: rgba(78, 205, 196, 0.4);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 40px var(--glow-teal);
+    }
+
+    .azerbaijan-card h3 { color: var(--teal); }
+
+    .trilingual {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .trilingual span {
+        background: rgba(78, 205, 196, 0.1);
+        border: 1px solid rgba(78, 205, 196, 0.2);
+        padding: 0.35rem 0.9rem;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        color: var(--teal);
+        transition: all 0.3s;
+    }
+
+    .trilingual span:hover {
+        background: rgba(78, 205, 196, 0.2);
+        box-shadow: 0 0 15px var(--glow-teal);
+    }
+
+    /* === FOOTER === */
+    footer {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: var(--text-dim);
+        font-size: 0.85rem;
+    }
+
+    footer .ornament {
+        color: var(--gold);
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.6;
+    }
+
+    /* === CREATOR SIGNATURE (NEW) === */
+    .creator-signature {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px dashed rgba(212, 175, 55, 0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .creator-signature .sig-label {
+        font-size: 0.8rem;
+        color: var(--text-dim);
+        letter-spacing: 0.15em;
+        font-weight: 300;
+    }
+
+    .creator-signature .sig-name {
+        font-size: 1.3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--rose));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 0 12px var(--glow-gold));
+        letter-spacing: 0.05em;
+    }
+
+    .creator-signature .sig-line {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(to left, transparent, var(--gold), transparent);
+        margin-top: 0.3rem;
+    }
+
+    /* === REVEAL ANIMATION === */
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 600px) {
+        .card { padding: 1.5rem; }
+        .pillar { padding: 1.5rem; }
+        .section-header { gap: 1rem; }
+        .section-header .icon-box { width: 48px; height: 48px; font-size: 1.4rem; }
+        .timeline { padding-right: 2rem; }
+        .timeline-item { padding-right: 1rem; }
+        .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        .stat-box { padding: 1.25rem; }
+        .stat-box .number { font-size: 1.8rem; }
+    }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND LAYERS -->
+<div class="cosmos"></div>
+<div class="stars"></div>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-ornament">✦ ✦ ✦</div>
+    <h1>شهریار</h1>
+    <p class="subtitle">سید محمدحسین بهجت تبریزی</p>
+    <p class="epithet">شاعر عشق، غزل و آذربایجان؛<br>از ناکامی‌های زمینی تا اوج عرفان آسمانی</p>
+    <div class="dates">
+        <span><span class="dot"></span> زاده ۱۲۸۵ شمسی</span>
+        <span style="color: var(--gold);">—</span>
+        <span><span class="dot" style="background: var(--rose); box-shadow: 0 0 10px var(--rose);"></span> درگذشت ۲۷ شهریور ۱۳۶۷</span>
+    </div>
+    <div class="scroll-hint">
+        <span>سفر در ژرفای شعر</span>
+        <div class="arrow"></div>
+    </div>
+</header>
+
+<!-- SIDE NAVIGATION -->
+<nav class="toc" id="toc">
+    <a href="#intro" class="active"><span class="dot"></span><span class="label">درآمد</span></a>
+    <a href="#life"><span class="dot"></span><span class="label">زندگی‌نامه</span></a>
+    <a href="#themes"><span class="dot"></span><span class="label">موضوعات شعر</span></a>
+    <a href="#love"><span class="dot"></span><span class="label">عشق</span></a>
+    <a href="#nostalgia"><span class="dot"></span><span class="label">نوستالژی</span></a>
+    <a href="#complaint"><span class="dot"></span><span class="label">شکوه</span></a>
+    <a href="#social"><span class="dot"></span><span class="label">اجتماعی</span></a>
+    <a href="#religion"><span class="dot"></span><span class="label">دینی</span></a>
+    <a href="#azerbaijan"><span class="dot"></span><span class="label">حیدربابا</span></a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <!-- INTRO -->
+    <section id="intro">
+        <div class="section-header reveal">
+            <div class="icon-box" style="background: linear-gradient(135deg, var(--gold), #b8860b);">✦</div>
+            <h2>شاعری در مرز دو زبان و دو جهان</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal">
+            <p>سید محمدحسین بهجت تبریزی، متخلص به <span class="highlight">شهریار</span>، نامدارترین شاعر معاصر ایران و یکی از چهره‌های شاخص ادبیات آذربایجان است که به دو زبان <span class="highlight">فارسی</span> و <span class="highlight">ترکی آذربایجانی</span> شعر سروده است. او هم در غزل فارسی به اوج رسید و هم با منظومه «حیدربابایه سلام» جایگاهی بی‌بدیل در ادبیات ترکی یافت.</p>
+        </div>
+    </section>
+
+    <!-- LIFE TIMELINE -->
+    <section id="life">
+        <div class="section-header reveal">
+            <div class="icon-box" style="background: linear-gradient(135deg, #7b8cde, #4a5cb8);">📜</div>
+            <h2>زندگی‌نامه؛ فراز و فرود یک شاعر</h2>
+            <div class="line"></div>
+        </div>
+        <div class="timeline reveal">
+            <div class="timeline-item">
+                <div class="year">۱۲۸۵ شمسی</div>
+                <div class="event">تولد در خانواده‌ای از <strong>سادات تبریز</strong> در روستای خوشکناب (نزدیک بستان‌آباد). درباره تاریخ دقیق تولد اختلاف نظر وجود دارد و برخی منابع سال ۱۲۸۳ را ذکر کرده‌اند.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="year">دوران جوانی</div>
+                <div class="event">تجربه یک <strong>عشق ناکام</strong> که تأثیری عمیق و ماندگار بر روان و شعر او گذاشت. پس از آن، تحصیل در رشته پزشکی را نیمه‌کاره رها کرد.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="year">۱۳۳۲ شمسی</div>
+                <div class="event">بازگشت به <strong>تبریز</strong> و اقامت در محله مقصودیه. یک سال بعد ازدواج با یکی از بستگانش؛ حاصل آن سه فرزند به نام‌های شهرزاد، مریم و هادی.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="year">۲۷ شهریور ۱۳۶۷</div>
+                <div class="event">درگذشت پس از یک دوره بیماری در بیمارستانی در تهران. پیکر او به تبریز منتقل و در <strong>مقبرةالشعرای تبریز</strong> به خاک سپرده شد. این روز به عنوان <strong>«روز ملی شعر و ادب فارسی»</strong> نام‌گذاری شده است.</div>
+            </div>
+        </div>
+
+        <div class="stat-grid reveal">
+            <div class="stat-box">
+                <div class="number">۱۲۸۵</div>
+                <div class="label">سال تولد (شمسی)</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">۱۳۶۷</div>
+                <div class="label">سال درگذشت (شمسی)</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">۲</div>
+                <div class="label">زبان شعری (فارسی و ترکی)</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">۸۲</div>
+                <div class="label">سال عمر</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THEMES OVERVIEW -->
+    <section id="themes">
+        <div class="section-header reveal">
+            <div class="icon-box" style="background: linear-gradient(135deg, var(--gold), var(--rose));">🎭</div>
+            <h2>پنج ستون موضوعی شعر شهریار</h2>
+            <div class="line"></div>
+        </div>
+        <div class="pillars">
+            <div class="pillar love reveal">
+                <div class="pillar-icon">❤️</div>
+                <h3>عشق؛ از زمین تا آسمان</h3>
+                <p>از عشق زمینی و ناکام جوانی تا چرخش به سوی عرفان و عشق الهی. درون‌مایه مسلط و برجسته‌ترین موضوع غزل‌های او.</p>
+            </div>
+            <div class="pillar nostalgia reveal">
+                <div class="pillar-icon">🏡</div>
+                <h3>نوستالژی و حسرت</h3>
+                <p>دلتنگی برای کودکی، جوانی و روزگار از دست رفته. نوستالژی زمانی که در «حیدربابا» به اوج می‌رسد.</p>
+            </div>
+            <div class="pillar complaint reveal">
+                <div class="pillar-icon">😔</div>
+                <h3>شکوه و گلایه</h3>
+                <p>شکواییه‌های شخصی از ناکامی عشق، فقر، ترک تحصیل، از دست دادن عزیزان و اندوه پیری.</p>
+            </div>
+            <div class="pillar social reveal">
+                <div class="pillar-icon">🌍</div>
+                <h3>اجتماعی و وطنی</h3>
+                <p>دلبستگی به ایران، انتقاد از نابسامانی‌های اجتماعی و دفاع در برابر تجاوز در دوران جنگ.</p>
+            </div>
+            <div class="pillar religion reveal">
+                <div class="pillar-icon">🕌</div>
+                <h3>دینی و مذهبی</h3>
+                <p>ارادت به اهل بیت، به ویژه امام علی (ع). «علی ای همای رحمت» ماندگارترین شعر آیینی معاصر.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOVE -->
+    <section id="love">
+        <div class="section-header reveal">
+            <div class="icon-box" style="background: linear-gradient(135deg, #e8a0bf, #d4567a);">❤️</div>
+            <h2>عشق؛ از زمینی تا عرفانی</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal">
+            <h3><span class="emoji">🌹</span> عشق زمینی و ناکام</h3>
+            <p>بخش مهمی از غزل‌های شهریار ریشه در یک <span class="highlight">عشق واقعی و ناکام در جوانی</span> دارد. این تجربه تلخ چنان تأثیری بر روان او گذاشت که تا پایان عمر بازتاب آن در اشعارش دیده می‌شود. در این مرحله، معشوق با تصاویری مانند <span class="highlight">ماه، گل، سرو و غزال</span> توصیف می‌شود.</p>
+        </div>
+        <div class="card reveal">
+            <h3><span class="emoji">🔮</span> چرخش به سوی عرفان</h3>
+            <p>شهریار پس از سال ۱۳۲۰ دچار تحولی روحی شد و به گفته خودش، همان عشق زمینی برایش «چیزی دیگر شده بود». این تحول باعث شد شعر او رنگ و بوی <span class="highlight">عرفانی</span> بگیرد. عرفان در شعر او چنان با بافت احساسی اشعارش آمیخته است که تصور شعر شهریار بدون آن دشوار به نظر می‌رسد. مفاهیمی مانند <span class="highlight">فنا و بقا</span> و رسیدن به حقیقت از طریق عشق در آثار او بازتاب یافته است.</p>
+        </div>
+    </section>
+
+    <!-- NOSTALGIA -->
+    <section id="nostalgia">
+        <div class="section-header reveal">
+            <div class="icon-box" style="background: linear-gradient(135deg, #d4af37, #b8860b);">🏡</div>
+            <h2>نوستالژی و حسرت (غم غربت)</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal">
+            <p>یکی از ویژگی‌های بارز شعر شهریار، حس عمیق <span class="highlight">حسرت و دلتنگی برای گذشته</span> است. این نوستالژی بیشتر جنبه <span class="highlight">زمانی</span> دارد و به دوران کودکی، جوانی و روزگار از دست رفته بازمی‌گردد. این موضوع به ویژه در منظومه «حیدربابایه سلام» اوج می‌گیرد؛ جایی که کوه «حیدربابا» نمادی از خانه، کودکی و ریشه‌های فرهنگی شاعر می‌شود و او با حسرت به آن دوران ساده و صمیمی می‌نگرد.</p>
+        </div>
+    </section>
+
+    <!-- COMPLAINT -->
+    <section id="complaint">
+        <div class="section-header reveal">
+            <div class="icon-box" style="background: linear-gradient(135deg, #7b8cde, #4a5cb8);">😔</div>
+            <h2>شکوه و گلایه (شکواییه‌های شخصی)</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal">
+            <p>بسامد عنوان‌ها و مضامین غم‌انگیز و شکوه‌آمیز در دیوان شهریار بسیار بالاست. این گلایه‌ها عمدتاً شخصی هستند و ریشه در تجربه‌های تلخ زندگی او دارند:</p>
+            <span class="verse">شکایت عاشقانه: ناشی از ناکامی در عشق و ازدواج تحمیلی محبوبش با دیگری.<br><br>شکایت از روزگار و زندگی: پس از شکست عشقی، مجموعه‌ای از ناکامی‌ها مانند ترک تحصیل در رشته پزشکی، فقر مالی و از دست دادن دوستان و پدر، روح او را آزرده کرد.<br><br>شکایت از پیری: در سال‌های پایانی عمر، کهولت سن و یادآوری خاطرات گذشته، دستمایه سرودن اشعاری درباره اندوه پیری شد.</span>
+        </div>
+    </section>
+
+    <!-- SOCIAL -->
+    <section id="social">
+        <div class="section-header reveal">
+            <div class="icon-box" style="background: linear-gradient(135deg, #4ecdc4, #2a9d8f);">🌍</div>
+            <h2>مضامین اجتماعی و وطنی</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal">
+            <h3><span class="emoji">🇮🇷</span> دلبستگی به ایران</h3>
+            <p>شهریار علاقه عمیقی به آب و خاک وطن داشت و این احساس را در اشعاری مانند <span class="highlight">«عید خون»، «آذربایجان» و «تخت جمشید»</span> بیان کرده است.</p>
+        </div>
+        <div class="card reveal">
+            <h3><span class="emoji">⚖️</span> انتقاد اجتماعی</h3>
+            <p>بخشی از شعر او به نقد نابسامانی‌های اجتماعی اختصاص دارد؛ مواردی مانند <span class="highlight">بی‌ارزش شدن علم و هنر، جهل و نادانی مردم، فقر و مفاسد اخلاقی</span>.</p>
+        </div>
+        <div class="card reveal">
+            <h3><span class="emoji">🛡️</span> دفاع در برابر تجاوز</h3>
+            <p>در دوران جنگ ایران و عراق، اشعاری برای تقویت روحیه سربازان و مردم سرود.</p>
+        </div>
+    </section>
+
+    <!-- RELIGION -->
+    <section id="religion">
+        <div class="section-header reveal">
+            <div class="icon-box" style="background: linear-gradient(135deg, #f0c27f, #d4af37);">🕌</div>
+            <h2>مضامین دینی و مذهبی</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card reveal">
+            <p>ارادت به اهل بیت، به ویژه <span class="highlight">امام علی (ع)</span>، جایگاه ویژه‌ای در شعر شهریار دارد. معروف‌ترین اثر او در این زمینه، غزل <span class="highlight">«علی ای همای رحمت»</span> است که به عنوان یکی از ماندگارترین اشعار آیینی معاصر شناخته می‌شود. این مضامین نشان‌دهنده پیوند عمیق او با باورهای دینی و قرآنی است که خود نیز بر آن تأکید داشته است.</p>
+            <span class="verse">علی ای همای رحمت تو چه آیتی خدا را<br>که به ماسوا فکندی همه سایه هما را</span>
+        </div>
+    </section>
+
+    <!-- AZERBAIJAN -->
+    <section id="azerbaijan">
+        <div class="section-header reveal">
+            <div class="icon-box" style="background: linear-gradient(135deg, #4ecdc4, #d4af37);">🏔️</div>
+            <h2>حیدربابایه سلام؛ شاهکار ترکی</h2>
+            <div class="line"></div>
+        </div>
+        <div class="card azerbaijan-card reveal">
+            <h3><span class="emoji">📖</span> سلام بر حیدربابا</h3>
+            <p>بی‌شک مشهورترین و تأثیرگذارترین اثر شهریار، منظومه <span class="highlight">«حیدربابایه سلام» (سلام بر حیدربابا)</span> است. این شعر بلند به زبان ترکی آذربایجانی و در وصف کوه «حیدربابا» (در زادگاهش) و یادآوری خاطرات کودکی، طبیعت و مردم منطقه سروده شده است.</p>
+            <p>این اثر نه تنها در ایران، بلکه در <span class="highlight">جمهوری آذربایجان، ترکیه و سایر مناطق ترک‌نشین</span>، به عنوان یکی از شاهکارهای ادبیات ترکی شناخته می‌شود و تاکنون به ده‌ها زبان زنده دنیا ترجمه شده است.</p>
+            <div class="trilingual">
+                <span>ترکی آذربایجانی</span>
+                <span>فارسی</span>
+                <span>ترجمه به ده‌ها زبان</span>
+                <span>شاهکار ادبیات ترکی</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <div class="quote-block reveal">
+        <blockquote>«شعر مثل عشق است؛ از توصیف زیبایی فرد آغاز می‌شود، به جمال‌شناسی طبیعت می‌رسد و در نهایت به زیبایی الهی می‌انجامد.»</blockquote>
+        <cite>— شهریار</cite>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="ornament">✦ ✦ ✦</div>
+    <p>روز ملی شعر و ادب فارسی — ۲۷ شهریور</p>
+    <p style="margin-top: 0.5rem; opacity: 0.6;">آرامگاه شهریار: مقبرةالشعرای تبریز | موزه استاد شهریار: محله مقصودیه تبریز</p>
+
+    <!-- CREATOR SIGNATURE -->
+    <div class="creator-signature">
+        <span class="sig-label">ساخته شده توسط</span>
+        <span class="sig-name">ایلیا خداپناه</span>
+        <div class="sig-line"></div>
+    </div>
+</footer>
+
+<script>
+    // === SCROLL REVEAL ===
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // === TOC ACTIVE STATE ===
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const tocLinks = document.querySelectorAll('.toc a');
+
+    const tocObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id') || 'intro';
+                tocLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + id) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.3, rootMargin: '-20% 0px -60% 0px' });
+
+    sections.forEach(s => tocObserver.observe(s));
+
+    // === SMOOTH SCROLL FOR TOC ===
+    tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // === PARALLAX STARS ===
+    document.addEventListener('mousemove', (e) => {
+        const stars = document.querySelector('.stars');
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+        stars.style.transform = `translate(${x}px, ${y}px)`;
+    });
+</script>
+
+</body>
+</html>
